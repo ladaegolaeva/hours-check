@@ -1,0 +1,10 @@
+[Unit]
+Description=Timer to nudge user to complete Maconomy hours
+
+[Timer]
+OnCalendar=Fri *-*-* 14:00:00
+OnCalendar=Mon..Fri *-*~01 14:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

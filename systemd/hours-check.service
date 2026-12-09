@@ -1,0 +1,6 @@
+[Unit]
+Description=Nudge user to complete Maconomy hours
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/hours-check
