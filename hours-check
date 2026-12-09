@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# hours-check — nag me on Friday if this week's Maconomy hours aren't in
+week=${1:-this}
+json=$(del-maco week "$week" --json 2>/dev/null) 
+code=$?
+
+if [ "$code" -eq 4 ]; then
+  notify-send "Maconomy" "Session expired, run del-maco login"
+  exit 0
+fi
+
+if [ "$code" -ne 0 ]; then
+  notify-send "Maconomy" "Couldn't check hours"
+  exit 1
+fi
+
+parts=$(echo "$json" | jq --arg today "$(date +%F)" '.parts // [.] | map(select(.period_start <= $today))')
+logged=$(echo "$parts" | jq 'map(.totals | add) | add')
+expected=$(echo "$parts" | jq 'map(.expected | add) | add' )
+unsubmitted=$(echo "$parts" | jq 'any(.[]; .status == "open")' -r)
+missing=$(echo "$parts" | jq '(map(.totals | add) | add) < (map(.expected | add) | add)')
+
+if [ "$missing" = "true" ]; then
+  notify-send "Maconomy" "Logged $logged of $expected hours this week"
+elif [ "$unsubmitted" = "true" ]; then
+  notify-send "Maconomy" "Hours logged but not submitted yet"
+fi
+
