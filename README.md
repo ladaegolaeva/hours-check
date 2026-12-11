@@ -31,32 +31,26 @@ notifications. If you dismiss it instead, nothing else happens.
 
 ```bash
 git clone https://github.com/ladaegolaeva/hours-check.git ~/Projects/hours-check
-cd ~/Projects/hours-check
-
-# 1. the script, somewhere on your PATH
-mkdir -p ~/.local/bin
-ln -s "$PWD/hours-check" ~/.local/bin/hours-check
-
-# 2. the systemd service and timer
-mkdir -p ~/.config/systemd/user
-ln -s "$PWD/systemd/hours-check.service" ~/.config/systemd/user/
-ln -s "$PWD/systemd/hours-check.timer" ~/.config/systemd/user/
-
-# 3. let systemd find them, and start the timer
-systemctl --user daemon-reload
-systemctl --user enable --now hours-check.timer
-
-# 4. check that it's scheduled
-systemctl --user list-timers hours-check.timer
+~/Projects/hours-check/install.sh
 ```
 
-The `ln -s` lines create links instead of copies, so a `git pull` updates
-the installed version too. You can use `cp` instead if you'd rather keep
-your own copy.
+`install.sh` first checks that jq, notify-send, del-maco and systemctl are
+installed, and stops without changing anything if one is missing. Then it
+links the script into `~/.local/bin` and the service and timer into
+`~/.config/systemd/user`, starts the timer and shows when it runs next.
+It also tells you if del-maco isn't logged in yet. Running it again is safe.
 
-The service runs the script from `~/.local/bin/hours-check` (see
-`ExecStart` in `systemd/hours-check.service`). If you put it somewhere
-else, change that line.
+The files are linked, not copied, so a `git pull` updates the installed
+version too.
+
+## Uninstall
+
+```bash
+~/Projects/hours-check/uninstall.sh
+```
+
+This stops the timer and removes the links. The cloned folder stays;
+delete it yourself if you don't need it anymore.
 
 ## Testing
 
