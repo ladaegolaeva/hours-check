@@ -5,7 +5,9 @@ json=$(del-maco week "$week" --json 2>/dev/null)
 code=$?
 
 if [ "$code" -eq 4 ]; then
-  notify-send "Maconomy" "Session expired, run del-maco login"
+  choice=$(notify-send -A login="Log in" "Maconomy" "Log in to check hours of the week")
+  if [ "$choice" = "login" ] && del-maco login; then exec "$0" "$week"
+  fi
   exit 0
 fi
 
@@ -24,5 +26,7 @@ if [ "$missing" = "true" ]; then
   notify-send "Maconomy" "Logged $logged of $expected hours this week"
 elif [ "$unsubmitted" = "true" ]; then
   notify-send "Maconomy" "Hours logged but not submitted yet"
+else 
+  notify-send "Maconomy" "You're done - nothing to report!"
 fi
 
