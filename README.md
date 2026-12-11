@@ -20,8 +20,8 @@ notifications. If you dismiss it instead, nothing else happens.
 ## Requirements
 
 - Linux with **systemd** (for the timer)
-- [**del-maco**](TODO: link or where to get it): the CLI that talks to
-  Maconomy. Sign in once first: `del-maco login --url https://<company>-maconomy.deltekfirst.com`
+- **del-maco**: the CLI that talks to
+  Maconomy.
 - **jq**: for reading del-maco's JSON output
 - **notify-send** (libnotify), plus a notification daemon that supports
   action buttons (e.g. mako). Without action support you still get the
