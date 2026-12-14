@@ -30,8 +30,8 @@ notifications. If you dismiss it instead, nothing else happens.
 ## Install
 
 ```bash
-git clone https://github.com/ladaegolaeva/hours-check.git ~/Projects/hours-check
-~/Projects/hours-check/install.sh
+git clone https://github.com/ladaegolaeva/hours-check.git ~/.local/share/hours-check
+~/.local/share/hours-check/install.sh
 ```
 
 `install.sh` first checks that jq, notify-send, del-maco and systemctl are
@@ -40,17 +40,23 @@ links the script into `~/.local/bin` and the service and timer into
 `~/.config/systemd/user`, starts the timer and shows when it runs next.
 It also tells you if del-maco isn't logged in yet. Running it again is safe.
 
-The files are linked, not copied, so a `git pull` updates the installed
-version too.
+The files are linked, not copied, so a `git pull` in that folder updates
+the installed version too.
+
+You can clone it anywhere you like; `~/.local/share` is just the usual
+place on Linux for files a program needs. Don't move or delete the folder
+afterwards, though: the installed links point into it. To move it, run
+`uninstall.sh`, move the folder, and run `install.sh` from the new place.
 
 ## Uninstall
 
 ```bash
-~/Projects/hours-check/uninstall.sh
+~/.local/share/hours-check/uninstall.sh
 ```
 
 This stops the timer and removes the links. The cloned folder stays;
-delete it yourself if you don't need it anymore.
+delete it yourself if you don't need it anymore
+(`rm -rf ~/.local/share/hours-check`).
 
 ## Testing
 
